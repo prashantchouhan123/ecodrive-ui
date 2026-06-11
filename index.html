@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarbonIntel — Carbon Management Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #334155;
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-lg bg-slate-900 flex items-center justify-center">
+                    <span class="text-white font-bold heading-font text-lg">C</span>
+                </div>
+                <h1 class="text-2xl font-bold tracking-tight text-slate-950 heading-font">Carbon<span class="text-emerald-500">Intel</span></h1>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-xs bg-emerald-50 text-emerald-600 px-3 py-1 rounded-full font-medium border border-emerald-100">
+                    Live Telemetry: Operational
+                </span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 mt-10 pb-20">
+        
+        <section id="page1" class="transition-opacity duration-300">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                
+                <div class="bg-white p-8 rounded-3xl shadow-lg border border-slate-100">
+                    <div class="mb-8">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 heading-font">Data Collection</span>
+                        <h2 class="text-3xl font-bold text-slate-950 heading-font mt-1">Emission Configuration</h2>
+                        <p class="text-slate-600 mt-2">Adjust the sliders to input your monthly localized consumption metrics.</p>
+                    </div>
+
+                    <form id="intelForm" class="space-y-6">
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="text-sm font-semibold text-slate-700">Grid Electricity</label>
+                                <span id="elecDisplay" class="text-sm font-bold text-slate-950">250 kWh/mo</span>
+                            </div>
+                            <input type="range" id="inputElec" min="0" max="1000" value="250" class="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-slate-900">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="text-sm font-semibold text-slate-700">Commercial Travel</label>
+                                <span id="travelDisplay" class="text-sm font-bold text-slate-950">600 km/mo</span>
+                            </div>
+                            <input type="range" id="inputTravel" min="0" max="3000" value="600" class="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-slate-900">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="text-sm font-semibold text-slate-700">Domestic LPG Gas</label>
+                                <span id="lpgDisplay" class="text-sm font-bold text-slate-950">1 Cylinder/mo</span>
+                            </div>
+                            <input type="range" id="inputLpg" min="0" max="5" step="0.5" value="1" class="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-slate-900">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Primary Dietary Profile</label>
+                            <select id="inputDiet" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3.5 text-slate-950 focus:outline-none focus:border-slate-900 transition font-medium appearance-none cursor-pointer">
+                                <option value="heavy-meat">High Impact (Frequent Meat)</option>
+                                <option value="balanced" selected>Standard Impact (Balanced)</option>
+                                <option value="vegetarian">Low Impact (Vegetarian)</option>
+                                <option value="vegan">Minimal Impact (Vegan)</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="text-center md:text-left space-y-8">
+                    <h2 class="text-5xl md:text-6xl font-bold tracking-tighter text-slate-950 heading-font leading-tight">
+                        Measure. Analyze. <br/> <span class="text-emerald-500">Decarbonize.</span>
+                    </div>
+                    <p class="text-lg text-slate-700 max-w-xl mx-auto md:mx-0">
+                        Transform raw metrics into an intuitive carbon score and receive personalized stabilization roadmaps.
+                    </p>
+                    <div class="pt-6">
+                        <button type="button" id="btnAnalyze" class="w-full md:w-auto bg-slate-950 text-white font-bold py-4 px-10 rounded-xl cursor-pointer hover:bg-slate-800 transition shadow-lg tracking-wider text-sm uppercase heading-font flex items-center gap-3 justify-center">
+                            Compute & Generate Report →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page2" class="hidden space-y-10 transition-opacity duration-300">
+            <div class="flex justify-between items-center pb-4 border-b border-slate-200">
+                <button id="btnBack" class="text-sm font-semibold text-slate-600 hover:text-slate-950 cursor-pointer flex items-center gap-2 transition">
+                    ← Edit Input Metrics
+                </button>
+                <div class="flex items-center gap-3">
+                    <span class="h-3 w-3 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="text-slate-900 font-bold heading-font">Live Report Dashboard</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-10 rounded-3xl shadow-lg border border-slate-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-500"></div>
+                <div>
+                    <h3 class="text-3xl font-bold text-slate-950 heading-font">Annual Carbon Footprint</h3>
+                    <p class="text-slate-600 mt-2 max-w-md">Your localized aggregate climate index score in Metric Tons ($CO₂e$). Target safe threshold is <span class="text-emerald-600 font-semibold">&lt; 2.0 Tons</span>.</p>
+                </div>
+                <div class="text-left md:text-right">
+                    <span id="aggregateScore" class="text-7xl font-extrabold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-emerald-400 heading-font">0.00</span>
+                    <span class="block text-xs uppercase tracking-widest text-slate-500 font-bold mt-2">Tons CO₂e / Annum</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-6 bg-white p-8 rounded-3xl shadow-lg border border-slate-100 space-y-6">
+                    <div>
+                        <h4 class="text-sm font-bold uppercase tracking-widest text-slate-500 heading-font">Categorical Breakdown</h4>
+                    </div>
+                    
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1.5">
+                                <span class="text-slate-700">Grid Power</span>
+                                <span id="barElecText" class="text-slate-950 font-bold">0.00 Tons</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                <div id="barElec" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1.5">
+                                <span class="text-slate-700">Mobility Transit</span>
+                                <span id="barTravelText" class="text-slate-950 font-bold">0.00 Tons</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                <div id="barTravel" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1.5">
+                                <span class="text-slate-700">Domestic LPG Cylinder</span>
+                                <span id="barLpgText" class="text-slate-950 font-bold">0.00 Tons</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                <div id="barLpg" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1.5">
+                                <span class="text-slate-700">Nutritional Ecosystem</span>
+                                <span id="barDietText" class="text-slate-950 font-bold">0.00 Tons</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                <div id="barDiet" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 bg-slate-950 p-8 rounded-3xl shadow-lg space-y-6">
+                    <div>
+                        <h4 class="text-sm font-bold uppercase tracking-widest text-emerald-400 heading-font">Optimization Engine</h4>
+                    </div>
+                    <ul id="dynamicInsights" class="space-y-4 text-xs text-slate-300">
+                        </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
